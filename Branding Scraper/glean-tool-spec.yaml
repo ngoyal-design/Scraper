@@ -1,0 +1,67 @@
+openapi: "3.0.0"
+info:
+  title: Branding Scraper
+  description: >
+    Scrapes brand colors, fonts, logos, favicon, OG image,
+    and social media links from any website URL.
+  version: "1.0.0"
+servers:
+  - url: https://YOUR-APP-NAME.onrender.com   # <-- REPLACE with your Render URL (Step 3)
+
+paths:
+  /execute:
+    post:
+      summary: Scrape branding information from a website
+      operationId: scrapeBranding
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - url
+              properties:
+                url:
+                  type: string
+                  description: Full website URL to scrape (e.g. https://nike.com)
+                include_colors:
+                  type: boolean
+                  default: true
+                include_fonts:
+                  type: boolean
+                  default: true
+                include_assets:
+                  type: boolean
+                  default: true
+                include_social:
+                  type: boolean
+                  default: true
+      responses:
+        "200":
+          description: Branding data extracted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  url:
+                    type: string
+                  site_title:
+                    type: string
+                  theme_color:
+                    type: string
+                  primary_colors:
+                    type: string
+                  font_families:
+                    type: string
+                  logo_url:
+                    type: string
+                  favicon:
+                    type: string
+                  og_image:
+                    type: string
+                  social_links:
+                    type: string
